@@ -94,11 +94,3 @@ O projeto está hospedado na Vercel:
 https://conversor-moedas-react-sigma.vercel.app/
 
 ---
-
-## 👨‍💻 Autor
-
-Marcos Soares
-
-LinkedIn: https://www.linkedin.com/in/seu-linkedin
-
-GitHub: https://github.com/seu-usuario
