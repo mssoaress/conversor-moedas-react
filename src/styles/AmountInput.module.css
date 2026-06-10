@@ -1,0 +1,75 @@
+/* styles/AmountInput.module.css */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.currencyHint {
+  position: absolute;
+  left: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-accent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 16px 14px 44px; /* Mais espaço para o hint que pode ser maior */
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition);
+  -moz-appearance: textfield;
+}
+
+.input::-webkit-inner-spin-button,
+.input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.4;
+}
+
+.input:hover {
+  border-color: var(--color-text-muted);
+  background: var(--color-surface-alt);
+}
+
+.input:focus {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--shadow-glow);
+  outline: none;
+  background: var(--color-surface-alt);
+}
+
+.error {
+  font-size: 12px;
+  color: var(--color-error);
+  min-height: 18px;
+  font-weight: 500;
+  margin-top: 2px;
+}

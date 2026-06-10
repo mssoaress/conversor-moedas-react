@@ -1,0 +1,296 @@
+/* styles/App.module.css */
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+  animation: pulseGlow 10s infinite ease-in-out;
+}
+
+/* Efeito decorativo de fundo */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Cabeçalho */
+.header {
+  text-align: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.03em;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+}
+
+/* Separador com ícone de troca */
+.swapRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+}
+
+.divider {
+  flex: 1;
+  height: 1.5px;
+  background: var(--color-border);
+}
+
+.swapButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: var(--color-surface-alt);
+  border: 1.5px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--color-text);
+  transition: all var(--transition);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.swapButton:hover {
+  background: var(--color-accent-light);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: rotate(180deg);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+.swapButton:active {
+  transform: scale(0.9) rotate(180deg);
+}
+
+/* Botão converter */
+.convertButton {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--color-accent) 0%, #059669 100%);
+  color: var(--color-text-inverse);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.convertButton:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+  filter: brightness(1.05);
+}
+
+.convertButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.convertButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Popular rates panel */
+.popularContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1.5px solid var(--color-border);
+  padding-top: 20px;
+  margin-top: 4px;
+}
+
+.popularHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.popularTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.updateTime {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  opacity: 0.7;
+}
+
+.popularGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.popularCard {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.popularCard:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-light);
+  transform: translateY(-1px);
+}
+
+.popularPair {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text);
+  display: block;
+}
+
+.popularRate {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+  font-weight: 500;
+  margin-top: 2px;
+  display: block;
+}
+
+/* Loading overlay / spinner */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+  gap: 16px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3.5px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loadingText {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* Error container */
+.errorContainer {
+  text-align: center;
+  padding: 24px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--radius-md);
+  background: rgba(239, 68, 68, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.errorTitle {
+  color: var(--color-error);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.errorMessage {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.retryButton {
+  padding: 8px 16px;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.retryButton:hover {
+  background: var(--color-border);
+  color: var(--color-accent);
+}
+
+/* Rodapé */
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+/* Responsividade para telas menores que 480px */
+@media (max-width: 480px) {
+  .card {
+    padding: 28px 24px;
+    gap: 20px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}

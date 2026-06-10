@@ -1,0 +1,86 @@
+/* styles/ResultDisplay.module.css */
+
+.container {
+  background: var(--color-result-bg);
+  border: 1.5px solid var(--color-result-border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  animation: fadeIn var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.03);
+}
+
+.main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.symbol {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.amount {
+  font-family: var(--font-mono);
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.currency {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-left: 2px;
+}
+
+.details {
+  border-top: 1px solid var(--color-result-border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detailLabel {
+  font-weight: 400;
+}
+
+.detailValue {
+  font-weight: 500;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+}
+
+/* Placeholder */
+.placeholder {
+  border: 1.5px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  transition: all var(--transition);
+}
+
+.placeholderIcon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 10px;
+  opacity: 0.6;
+}
