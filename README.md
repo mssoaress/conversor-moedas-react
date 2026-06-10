@@ -1,80 +1,104 @@
-# 💱 Conversor de Moedas — React + TypeScript
+# 💱 Conversor de Moedas
 
-Projeto educacional de um conversor de moedas com foco em boas práticas e código comentado para iniciantes.
+Aplicação web desenvolvida em **React** para conversão de moedas de forma rápida e intuitiva, utilizando taxas de câmbio atualizadas. O projeto possui uma interface moderna, responsiva e focada na experiência do usuário.
 
-## 🗂️ Estrutura do Projeto
+## 🚀 Demonstração
 
-```
-conversor-moedas/
-├── index.html              # HTML base — React monta aqui
-├── package.json            # Dependências e scripts
-├── tsconfig.json           # Configuração do TypeScript
-├── vite.config.ts          # Configuração do Vite (bundler)
-└── src/
-    ├── main.tsx            # Ponto de entrada — monta o <App>
-    ├── App.tsx             # Componente raiz com estado global
-    ├── data/
-    │   └── currencies.ts   # Taxas de câmbio e função de conversão
-    ├── types/
-    │   └── index.ts        # Interfaces e tipos TypeScript
-    ├── components/
-    │   ├── AmountInput.tsx     # Campo de valor
-    │   ├── CurrencySelector.tsx # Seletor de moeda (botões)
-    │   └── ResultDisplay.tsx   # Exibição do resultado
-    └── styles/
-        ├── global.css              # Variáveis e reset global
-        ├── App.module.css          # Estilos do App
-        ├── AmountInput.module.css  # Estilos do input
-        ├── CurrencySelector.module.css
-        └── ResultDisplay.module.css
-```
+https://conversor-moedas-react-sigma.vercel.app/
 
-## 🚀 Como rodar
+---
+
+## ✨ Funcionalidades
+
+- Conversão entre diferentes moedas.
+- Interface simples e responsiva.
+- Atualização automática das taxas de câmbio.
+- Resultado instantâneo da conversão.
+- Layout moderno e otimizado para dispositivos móveis e desktop.
+
+---
+
+## 🛠️ Tecnologias utilizadas
+
+- React
+- JavaScript
+- HTML5
+- CSS3
+- Vite
+- API de câmbio
+
+---
+
+## 📦 Como executar o projeto
+
+Clone o repositório:
 
 ```bash
-# 1. Instale as dependências
+git clone https://github.com/seu-usuario/conversor-moedas-react.git
+```
+
+Acesse a pasta:
+
+```bash
+cd conversor-moedas-react
+```
+
+Instale as dependências:
+
+```bash
 npm install
+```
 
-# 2. Inicie o servidor de desenvolvimento
+Execute o projeto:
+
+```bash
 npm run dev
-
-# 3. Abra no navegador: http://localhost:5173
 ```
 
-## 🛠️ Tecnologias
+O projeto ficará disponível em:
 
-| Tecnologia | Versão | Finalidade |
-|---|---|---|
-| React | 18 | Interface e componentes |
-| TypeScript | 5 | Tipagem estática |
-| Vite | 5 | Build e dev server |
-| CSS Modules | — | Estilos com escopo local |
-
-## 🧩 Conceitos React/TS abordados
-
-- **useState** — Gerenciamento de estado local
-- **Props tipadas** — Interfaces TypeScript para props
-- **CSS Modules** — Estilos sem conflito entre componentes
-- **Renderização condicional** — Exibir resultado ou placeholder
-- **Funções puras** — Lógica de conversão separada da UI
-- **Acessibilidade** — role, aria-label, aria-live
-
-## 🔮 Próximos passos (integração com API real)
-
-Para substituir as taxas fixas por dados reais, edite `src/data/currencies.ts`:
-
-```typescript
-// Exemplo com a API Open Exchange Rates (gratuita)
-export async function fetchRates(base: CurrencyCode): Promise<Record<CurrencyCode, number>> {
-  const response = await fetch(
-    `https://openexchangerates.org/api/latest.json?app_id=SUA_CHAVE&base=${base}`
-  );
-  const data = await response.json();
-  return data.rates;
-}
+```
+http://localhost:5173
 ```
 
-Você também pode usar a **AwesomeAPI** (gratuita, em português):
+---
+
+## 📁 Estrutura do projeto
+
 ```
-https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL
+conversor-moedas-react/
+│
+├── public/
+├── src/
+│   ├── components/
+│   ├── assets/
+│   ├── App.jsx
+│   └── main.jsx
+│
+├── package.json
+└── README.md
 ```
+
+---
+
+## 🎯 Objetivo
+
+Este projeto foi desenvolvido com o objetivo de praticar conceitos de desenvolvimento Front-end utilizando React, consumo de APIs e criação de interfaces modernas e responsivas.
+
+---
+
+## 🌐 Deploy
+
+O projeto está hospedado na Vercel:
+
+https://conversor-moedas-react-sigma.vercel.app/
+
+---
+
+## 👨‍💻 Autor
+
+Marcos Soares
+
+LinkedIn: https://www.linkedin.com/in/seu-linkedin
+
+GitHub: https://github.com/seu-usuario
